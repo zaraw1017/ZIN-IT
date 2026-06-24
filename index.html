@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZINIT Services provides premier Managed IT Services, Cybersecurity, Business Applications, and Cloud Support for growing businesses.">
+    <meta name="keywords" content="Managed IT Services, IT Support, Cybersecurity Services, Business IT Support, Network Support, ERP Solutions">
+    <title>ZINIT Services | Managed IT Partner</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --primary: #0B2D5C;
+            --secondary: #00B8D9;
+            --bg-color: #F7F9FC;
+            --text-main: #1A1A1A;
+            --text-light: #4A5568;
+            --success: #22C55E;
+            --white: #FFFFFF;
+            --border-color: #E2E8F0;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #009ebf;
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 3rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #E2E8F0;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* --- TRUST BAR --- */
+        .trust-bar {
+            background-color: var(--white);
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .trust-item h4 {
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .trust-item p {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        /* --- SERVICES OVERVIEW --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--secondary);
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            color: var(--text-light);
+        }
+
+        .service-card ul li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-card ul li::before {
+            content: "✓";
+            color: var(--secondary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* --- TWO COL LAYOUT --- */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background-color: var(--white);
+        }
+
+        .content-block h2 {
+            font-size: 2.5rem;
+        }
+
+        .content-block ul {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .content-block ul li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .check-circle {
+            background-color: var(--success);
+            color: var(--white);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        /* --- CONTACT / LEAD GEN SECTION --- */
+        .contact-section {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .contact-section h2 {
+            color: var(--white);
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 3rem;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #061933;
+            color: #A0AEC0;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col ul li a {
+            color: #A0AEC0;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.875rem;
+        }
+
+        /* --- RESPONSIVE OVERRIDES --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 1rem 0;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            .hero-btns {
+                flex-direction: column;
+            }
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">ZINIT <span>Services</span></a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#contact" class="btn btn-primary">Book Free Consultation</a></li>
+                </ul>
+                <div class="mobile-toggle" id="mobile-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Reliable IT Support & Managed Services for Growing Businesses</h1>
+            <p>Proactive IT solutions that reduce downtime, improve security, and help your business grow. Serving clients with complete remote and on-site capabilities.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">Book a Free IT Assessment</a>
+                <a href="#services" class="btn btn-outline">Explore Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-bar">
+        <div class="container trust-grid">
+            <div class="trust-item">
+                <h4>📍 On-Site & Remote</h4>
+                <p>Comprehensive Nationwide Support</p>
+            </div>
+            <div class="trust-item">
+                <h4>⚡ Fast Response</h4>
+                <p>Immediate Help Desk SLAs</p>
+            </div>
+            <div class="trust-item">
+                <h4>🛡️ Security-First</h4>
+                <p>Proactive Endpoint Protection</p>
+            </div>
+            <div class="trust-item">
+                <h4>🎓 Certified Experts</h4>
+                <p>Enterprise Infrastructure Specialists</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section container">
+        <div class="text-center">
+            <h2>Comprehensive Managed IT Services</h2>
+            <p style="color: var(--text-light); max-width: 600px; margin: 0 auto;">We provide an enterprise-level IT department tailored to the needs and budgets of small to medium-sized businesses.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Managed IT Support</h3>
+                <ul>
+                    <li>Help Desk Support</li>
+                    <li>Remote Monitoring</li>
+                    <li>Device & Server Management</li>
+                    <li>Patch Management</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Cybersecurity</h3>
+                <ul>
+                    <li>Endpoint Protection</li>
+                    <li>Email Security & Multi-Factor Auth</li>
+                    <li>Vulnerability Assessments</li>
+                    <li>Incident Response</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Business Applications & ERP</h3>
+                <ul>
+                    <li>ERP Deployment & Support</li>
+                    <li>Workflow Automation</li>
+                    <li>Cloud Business Tool Integration</li>
+                    <li>Centralized Platform Administration</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Network & Cloud Services</h3>
+                <ul>
+                    <li>Wi-Fi Optimization</li>
+                    <li>Firewall & VPN Setup</li>
+                    <li>Cloud Server Support</li>
+                    <li>Disaster Recovery Solutions</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section two-col container">
+        <div class="content-block">
+            <h2>Your Trusted Managed IT Partner.</h2>
+            <p style="color: var(--text-light);">We understand the pain points of modern business: slow IT support, business operational backlogs, and growing cybersecurity concerns. ZINIT Services is built to eliminate these headaches so you can focus on your operations.</p>
+            <ul>
+                <li>
+                    <span class="check-circle">✓</span>
+                    <div>
+                        <strong>Proactive IT Strategy</strong><br>
+                        <span style="color: var(--text-light); font-size: 0.9rem;">We don't just fix what's broken; we monitor and patch systems to prevent downtime before it happens.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="check-circle">✓</span>
+                    <div>
+                        <strong>Transparent Technology Roadmaps</strong><br>
+                        <span style="color: var(--text-light); font-size: 0.9rem;">Clear IT consulting, vendor management, and project planning aligned with your business goals.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="check-circle">✓</span>
+                    <div>
+                        <strong>Unified Business Systems</strong><br>
+                        <span style="color: var(--text-light); font-size: 0.9rem;">Expert guidance on custom application structures, ERP architecture, and optimized workflow environments.</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div style="background-color: var(--border-color); border-radius: 8px; height: 100%; min-height: 400px; display: flex; align-items: center; justify-content: center;">
+            <p style="color: var(--text-light);"><em>[Professional MSP Image Placeholder]</em></p>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+        <div class="container text-center">
+            <h2 style="margin-bottom: 2rem;">Stop Letting Bad IT Hold Your Business Back</h2>
+            
+            <form class="contact-form" action="#" method="POST">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Book a Free IT Assessment</h3>
+                
+                <div class="form-group" style="text-align: left;">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                </div>
+                
+                <div class="form-group" style="text-align: left;">
+                    <label for="email">Business Email</label>
+                    <input type="email" id="email" name="email" required placeholder="jane@yourcompany.com">
+                </div>
+
+                <div class="form-group" style="text-align: left;">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company" placeholder="Acme Corp">
+                </div>
+                
+                <div class="form-group" style="text-align: left;">
+                    <label for="message">What are your main IT challenges?</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Slow systems, ERP integration, cloud configurations, looking for a new MSP..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem;">Request Consultation</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 style="font-size: 1.5rem;">ZINIT <span>Services</span></h4>
+                    <p style="margin-bottom: 1rem;">Reliable IT. Secure Business.</p>
+                    <p>✉️ info@zinitservices.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">IT Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Core Support</h4>
+                    <ul>
+                        <li><a href="#">Help Desk Support</a></li>
+                        <li><a href="#">Cybersecurity</a></li>
+                        <li><a href="#">Business Applications & ERP</a></li>
+                        <li><a href="#">Cloud Solutions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ZINIT Services. All rights reserved. | Managed IT Services Provider and Enterprise Systems Integrator.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                mobileToggle.innerHTML = '✕';
+            } else {
+                mobileToggle.innerHTML = '☰';
+            }
+        });
+    </script>
+</body>
+</html>
